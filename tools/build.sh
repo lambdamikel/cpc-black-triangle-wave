@@ -3,6 +3,7 @@
 set -e
 cd "$(dirname "$0")/.."
 . tools/config.sh
+mkdir -p build dsk
 python3 -I tools/mktables.py src/tables.asm
 rm -f build/spire.raw
 ( cd src && "$RASM" spire.asm -ob ../build/spire.raw -s -sz -os ../build/spire.sym 2>&1 | sed 's/\x1b\[[0-9;]*m//g' | grep -v -E '^(Pre-processing|Assembling|Write|$)' || true )
