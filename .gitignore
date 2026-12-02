@@ -1,0 +1,4 @@
+build/
+tools/config.local.sh
+__pycache__/
+*.pyc
