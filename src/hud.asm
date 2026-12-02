@@ -446,6 +446,10 @@ hud_frame:
         xor a
 .q:     ld bc,#1B16
         call putbin
+        ld hl,txt_bonus+5       ; two spaces: the field held 4 digits in the tunnel
+        ld bc,#1D16
+        ld a,3
+        call printat
         jp radar
 .gate:  ld hl,txt_open
         ld bc,#1B16

@@ -22,7 +22,7 @@ the MCPC's head from LambdaMikel's
 
 | file | what |
 |---|---|
-| **[triangle.dsk](https://github.com/lambdamikel/cpc-black-triangle-wave/releases/download/v1.0/triangle.dsk)** | the game disc (release 1.0): loader with the cover picture, and the game. The latest build is [dsk/triangle.dsk](dsk/triangle.dsk) |
+| **[triangle.dsk](https://github.com/lambdamikel/cpc-black-triangle-wave/releases/download/v1.1/triangle.dsk)** | the game disc (release 1.1): loader with the cover picture, and the game. The latest build is [dsk/triangle.dsk](dsk/triangle.dsk) |
 
 Put it in drive A of a CPC 464 with a disc drive (DDI-1), a 664 or a 6128,
 or any CPC emulator, or a Gotek, and type
