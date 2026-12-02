@@ -163,13 +163,13 @@ tdrone: ld a,(tnt)
         rla
         sbc a,a
         ld d,a
-        ld hl,#38C
+        ld hl,#25C              ; 104 Hz
         bit 0,c
         jr z,.b
-        ld hl,#3C0
+        ld hl,#280              ; 98 Hz
 .b:     add hl,de
         call tone
-        ld c,8
+        ld c,12                 ; as loud as the game, under the horn
         ld a,(chn)
         add a,8
         jp psgw
