@@ -78,7 +78,7 @@ startgame:
         call setlevel           ; ships, shield, rockets
         ld a,1
         ld (sector),a
-        ld hl,1200              ; the first triangle after 24 s
+        ld hl,400               ; the first triangle after 8 s
         ld (trtm),hl
         call hud_clear
         call hud_init

@@ -2,7 +2,8 @@
 ; AY-3-8912 effects, run from the VSYNC interrupt (50 Hz).
 ; Each channel plays one effect: a tone sweep and/or noise with a volume
 ; decay.  A new effect takes a channel if it is idle or the new effect's
-; priority is not lower.  Channel C hums with the engine when idle.
+; priority is not lower.  Channel C hums with the engine when idle; in the
+; tunnel it sounds a horn and A and B drone.
 ;
 ; channel state (10 bytes), also the layout of an effect after its channel byte:
 ;   +0 frames left, +1 tone period (0 = no tone), +3 period step (signed),
@@ -14,6 +15,7 @@ mixv:   db #3F
 noisev: db 0
 chn:    db 0
 musicon: db 0
+tnt:    db 0                ; tunnel sound ticks
 
 sound_tick:
         ld a,(musicon)
@@ -54,6 +56,10 @@ chtick: ld a,c
         ld a,c
         cp 2
         jp z,hum
+        ld a,(gstate)           ; idle A and B drone in the tunnel
+        cp GS_TRANSIT
+        jp z,tdrone
+        ld a,c
         add a,8                 ; idle: volume 0
         ld c,0
         jp psgw
@@ -139,8 +145,85 @@ tone:   ld a,(chn)
         ld (hl),a
         ret
 
+; tdrone: idle channel C (A or B) in the tunnel: two low tones a semitone
+; apart, wavering against each other
+tdrone: ld a,(tnt)
+        add a,a
+        add a,a                 ; one waver per 64 ticks
+        bit 0,c
+        jr z,.a
+        add a,128               ; B in the opposite phase
+.a:     ld l,a
+        ld h,hi(SINTAB)
+        ld a,(hl)
+        sra a
+        sra a
+        sra a                   ; +-16
+        ld e,a
+        rla
+        sbc a,a
+        ld d,a
+        ld hl,#38C
+        bit 0,c
+        jr z,.b
+        ld hl,#3C0
+.b:     add hl,de
+        call tone
+        ld c,8
+        ld a,(chn)
+        add a,8
+        jp psgw
+
+; thorn: channel C in the tunnel: a horn blast every 64 ticks, alternately
+; a tritone apart, sinking; its tone buzzes against the hardware envelope,
+; which runs a little out of tune with it
+thorn:  ld hl,tnt
+        inc (hl)
+        ld b,(hl)
+        ld a,b
+        and 63
+        cp 30
+        jr nc,.q
+        ld e,a                  ; E = tick of the blast
+        ld d,0
+        ld hl,#1A0
+        bit 6,b
+        jr z,.p
+        ld hl,#128
+.p:     add hl,de
+        add hl,de
+        push de
+        push hl
+        call tone
+        pop hl
+        ld b,4                  ; envelope period = tone period / 16 + 1
+.d:     srl h
+        rr l
+        djnz .d
+        inc l
+        ld c,l
+        ld a,11
+        call psgw
+        ld c,0
+        ld a,12
+        call psgw
+        pop de
+        ld a,e
+        or a
+        jr nz,.v
+        ld c,#0C                ; repeating ramp; writing it restarts it
+        ld a,13
+        call psgw
+.v:     ld c,16                 ; volume from the envelope
+        jr .w
+.q:     ld c,0
+.w:     ld a,10
+        jp psgw
+
 ; hum: engine sound on channel C while it is free
 hum:    ld a,(gstate)
+        cp GS_TRANSIT
+        jr z,thorn
         cp GS_PLAY
         jr nz,.off
         ld hl,(pspeed)

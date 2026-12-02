@@ -197,7 +197,7 @@ LVSHLD:  db 30,12,5          ; the shield
 LVROCK:  db 8,6,6            ; what a rocket takes off it
 LVSSPD:  db 42,46,50         ; rocket speed (player: 36 ahead, 16 back)
 LVTURN:  db 8,10,12          ; rocket turn per steering step (every 2nd tick)
-LVPASS:  db 0,1,1            ; rockets fly past spires
+LVPASS:  db 1,1,1            ; rockets fly past spires (all levels)
 
 ; setlevel: the difficulty's numbers, at the start of a game
 setlevel:

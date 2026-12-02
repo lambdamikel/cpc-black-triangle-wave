@@ -220,12 +220,12 @@ mstrip: push bc
 
 ; ---------------------------------------------------------------- triangle
 ; A flat black triangle, three white lights at its corners and a red one in
-; the middle, flying high over the field on a straight line that passes the
-; player.  Drawn column by column in pen 0 (black in every sector palette),
+; the middle, flying high over the field on a straight line across the
+; player's view.  Drawn column by column in pen 0 (black in every sector palette),
 ; clipped under the spire tops, with the edges stepped in 8.8 fixed point.
-TRALT   equ 2600            ; flying height (of the middle: tilted towards the player)
+TRALT   equ 2200            ; flying height (of the middle: tilted towards the player)
 TRZMIN  equ 2048            ; corners nearer than this: not drawn (off the top anyway)
-TRVEL   equ 40              ; units per tick
+TRVEL   equ 32              ; units per tick
 TRLIFE  equ 800             ; ticks
 
 TRI:    ds OSIZE            ; position, velocity, O_A = heading
@@ -246,21 +246,39 @@ trtick: ld a,(trion)
         ld a,h
         or l
         ret nz
-        ld ix,TRI               ; a new one, 16000 units away, ahead +-45 degrees
+        ld ix,TRI               ; a new one, 14000-16000 units away, just
+        call rnd                ; outside the view (52-56 degrees to one
+        and 3                   ; side), crossing it 8000-10000 units deep
+        add a,37
+        ld b,a                  ; B = bearing offset
         call rnd
-        and 63
-        sub 32
-        ld hl,pang+1
-        add a,(hl)
+        ld e,a                  ; E bit 7: which side
+        and 7
+        add a,64-4
+        add a,b
+        ld c,a                  ; C = heading - bearing: across, +-4
+        bit 7,e
+        jr z,.sd
+        xor a                   ; the other side: mirrored
+        sub b
+        ld b,a
+        xor a
+        sub c
+        ld c,a
+.sd:    push bc
+        ld a,(pang+1)
+        sub b                   ; A = bearing
         push af
-        ld c,126
+        call rnd
+        and 15
+        add a,112
+        ld c,a
+        pop af
+        push af
         call placeat
         pop af
-        add a,128-16            ; flying back past the player +-16
-        ld b,a
-        call rnd
-        and 31
-        add a,b
+        pop bc
+        add a,c                 ; heading
         ld ix,TRI
         ld (ix+O_A),a
         ld c,TRVEL
@@ -285,7 +303,7 @@ trtick: ld a,(trion)
         ret nz
         ; fall into trioff
 
-; trioff: gone (both pages erase it by themselves); the next in 40-80 s
+; trioff: gone (both pages erase it by themselves); the next in 15-35 s
 trioff: xor a
         ld (trion),a
         call rnd
@@ -293,8 +311,7 @@ trioff: xor a
         ld h,0
         add hl,hl
         add hl,hl
-        add hl,hl
-        ld de,2000
+        ld de,750
         add hl,de
         ld (trtm),hl
         ret

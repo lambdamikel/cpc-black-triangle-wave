@@ -66,7 +66,6 @@ On the title screen, left/right picks the level:
 | a rocket takes | 8 | 6 | 6 (a ship) |
 | rocket speed (you: 36 ahead, 16 back) | 42 | 46 | 50 |
 | rocket turn per step | 8 | 10 | 12 |
-| rockets blow up on spires | yes | no | no |
 
 The level also sets the tunnel: how fast you fly through it, how many mines
 drift across, how fast they drift sideways and what a touch costs.
@@ -76,8 +75,8 @@ drift across, how fast they drift sideways and what a touch costs.
 * Each sector has a target count. Drones come one at a time (two from
   sector 3), circle you and fire bolts at where you are now: keep moving.
 * Rockets home in on you, nose first, with an alarm. They are faster than
-  you and turn hard; on BEGINNER they blow up on spires, above that they
-  fly past them. You cannot outrun them: turn to face the one on the radar,
+  you, turn hard and fly past spires. You cannot outrun them: turn to face
+  the one on the radar,
   back away and shoot it (500). One is launched behind you when you go too
   long without a kill (32 s in sector 1, 3 s less each sector, at least
   14 s), and one when the gate opens. Drones sometimes fire a rocket
@@ -87,15 +86,17 @@ drift across, how fast they drift sideways and what a touch costs.
   shows GATE OPEN). Fly between the posts.
 * The tunnel: the screen flashes white and you are in a 32-cell tunnel of
   its own colours, with the ground bands rolling past at speed. You fly
-  forward at a fixed speed and can only strafe. Mines drift across the lane:
+  forward at a fixed speed and can only strafe, while horns blare and
+  drones moan. Mines drift across the lane:
   each one you touch costs 1000 of the 5000 bonus; shot, it is worth 100.
   The radar shows them ahead.
 * Then the next sector fades in: new colours (four schemes, repeating),
   a denser field, more targets. A "SECTOR nn" banner shows for 3 seconds
   when a sector starts.
-* Now and then a big black triangle drifts slowly across the sky, high
-  above the field: three white lights at the corners and a pulsing red one
-  in the middle. It is harmless and only scenery.
+* Every 15 to 35 seconds a big black triangle glides slowly and silently
+  across the sky in front of you, high above the field: three white lights
+  at the corners and a pulsing red one in the middle. It is harmless and
+  only scenery; the first one comes 8 seconds into a game.
 * Each ship has a shield (the panel shows it, red below 10). A bolt takes
   1 off it, a rocket more (see the table), with a short orange flash; only
   a hit the shield cannot take costs a ship (red flash), and the next
@@ -142,7 +143,11 @@ drift across, how fast they drift sideways and what a touch costs.
   plots only over the sky's inks, so the head stays behind the triangle and
   the spires. Its eyes come on in the flashing red, and the game loads.
 * AY: effects driver with per-channel sweeps and priorities, an engine hum,
-  and a three-voice title tune, all from the VSYNC interrupt.
+  and a three-voice title tune, all from the VSYNC interrupt. In the tunnel
+  the idle channels drone, two low tones a semitone apart wavering against
+  each other, and the hum channel sounds a horn: blasts a tritone apart
+  that sink in pitch, the tone buzzing against the hardware envelope, which
+  runs a little out of tune with it.
 
 ## Building
 
