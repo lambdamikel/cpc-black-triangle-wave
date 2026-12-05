@@ -13,6 +13,11 @@ rockets, then fly through the sector gate into a tunnel to the next world.
 Now and then a huge black triangle drifts silently over the field.
 It does not reproduce any existing game's name, graphics, sound or levels.
 
+The sister game is
+[**BLACK TRIANGLE INVASION**](https://github.com/lambdamikel/cpc-black-triangle-invasion),
+a first-person vector tunnel shooter where you finally get to shoot the
+black triangles.
+
 © 2026 Claude & LambdaMikel. Written in Z80 assembly by Claude (Anthropic),
 in Claude Code, with LambdaMikel. The loading screen's wire-frame head is
 the MCPC's head from LambdaMikel's
