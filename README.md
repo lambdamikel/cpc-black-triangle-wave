@@ -6,6 +6,11 @@
 <img src="docs/loader.gif" width="80%" alt="The loading screen: dusk over the spire field, a black triangle with three white lights, and LambdaMikel's wire-frame head materialising in the sky">
 </p>
 
+<p align="center">
+<a href="https://youtu.be/c4VcIp1LzeU"><img src="https://img.youtube.com/vi/c4VcIp1LzeU/hqdefault.jpg" width="40%" alt="Video: Black Triangle Wave on the Amstrad CPC"></a>
+<br><b>Video:</b> <a href="https://youtu.be/c4VcIp1LzeU">Black Triangle Wave on the Amstrad CPC</a> (YouTube)
+</p>
+
 An original game in the genre of the early-80s first-person "pylon field"
 shooters: you skim over an endless plain of spires, hunt hovering drones,
 dodge their bolts by moving and by hiding behind spires, shake off homing
